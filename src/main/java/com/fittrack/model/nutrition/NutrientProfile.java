@@ -19,6 +19,7 @@ public class NutrientProfile {
             throw new InvalidMeasurementException("Lista de nutrienți nu poate fi null.");
         }
         HashMap<Nutrient, Double> copy = new HashMap<>();
+
         for (Map.Entry<Nutrient, Double> entry : values.entrySet()) {
             if (entry.getKey() == null || entry.getValue() == null || entry.getValue() < 0) {
                 throw new InvalidMeasurementException("Valoare invalidă pentru nutrient: " + entry.getKey());
