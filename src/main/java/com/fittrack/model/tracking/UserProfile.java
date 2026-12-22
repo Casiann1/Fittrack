@@ -4,6 +4,7 @@ package com.fittrack.model.tracking;
 import com.fittrack.exception.InvalidMeasurementException;
 import com.fittrack.model.enums.ActivityLevel;
 import com.fittrack.model.enums.FitnessGoal;
+import com.fittrack.model.enums.Gender;
 
 public class UserProfile {
 
@@ -12,8 +13,9 @@ public class UserProfile {
     private final double heightCm;
     private final ActivityLevel activityLevel;
     private final FitnessGoal goal;
+    private final Gender gender;
 
-    public UserProfile(String name, int age, double heightCm, ActivityLevel activityLevel, FitnessGoal goal){
+    public UserProfile(String name, int age, double heightCm, ActivityLevel activityLevel, FitnessGoal goal,Gender gender){
         if(name == null || name.isBlank()){
             throw new InvalidMeasurementException("Numele nu poate fi null");
         }
@@ -29,11 +31,15 @@ public class UserProfile {
         if(goal == null){
             throw new InvalidMeasurementException("Obiectivul nu poate fi null");
         }
+        if(gender == null){
+            throw new InvalidMeasurementException("Genul nu poate fi null");
+        }
         this.name = name;
         this.age = age;
         this.heightCm = heightCm;
         this.activityLevel = activityLevel;
         this.goal = goal;
+        this.gender = gender;
     }
 
     public String getName(){
@@ -54,6 +60,10 @@ public class UserProfile {
 
     public int getAge() {
         return age;
+    }
+
+    public Gender getGender() {
+        return gender;
     }
 
     @Override

@@ -51,7 +51,7 @@ public class CardioWorkout {
     @Override
     public String toString(){
         if(distanceKm == null){
-            return String.format("%s | %d min | %.01f",type,durationMinutes,caloriesBurned);
+            return String.format("%s | %d min | %.01f kcal",type,durationMinutes,caloriesBurned);
         }
 
         return String.format("%s | %d min | %.01f km | %.01f kcal",type,durationMinutes,distanceKm,caloriesBurned);
